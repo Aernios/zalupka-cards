@@ -1396,6 +1396,7 @@ let streak = 0;
 let sessionMistakes = [];
 let allMistakeIds = new Set();
 let answered = false;
+let cardOutcome = null; // null | "bad" | "ok"
 let hintLevel = 0;
 let autoNextTimer = null;
 
@@ -1637,6 +1638,7 @@ if (SR) {
   };
 
   rec.onresult = e => {
+    if (cardOutcome === "ok") return;
     const res = e.results[e.results.length - 1];
     if (!res.isFinal) {
       setHeardText(res[0].transcript, true);
@@ -1733,6 +1735,7 @@ function render() {
 
   const c = deck[idx];
   answered = false;
+  cardOutcome = null;
   hintLevel = 0;
 
   $("doneScreen").classList.remove("show");
@@ -1812,11 +1815,18 @@ function render() {
 }
 
 function markResult(isCorrect, card, feedbackText, silent) {
-  if (answered) return;
-  answered = true;
-  if (!silent) playSound(isCorrect ? "ok" : "bad");
+  if (cardOutcome === "ok") return;
 
   if (isCorrect) {
+    if (cardOutcome === "bad") {
+      bad = Math.max(0, bad - 1);
+      const mi = sessionMistakes.lastIndexOf(card);
+      if (mi >= 0) sessionMistakes.splice(mi, 1);
+      allMistakeIds.delete(card.id);
+    }
+    answered = true;
+    cardOutcome = "ok";
+    if (!silent) playSound("ok");
     good++;
     streak++;
     if (!state.mastered.includes(card.id)) {
@@ -1824,16 +1834,27 @@ function markResult(isCorrect, card, feedbackText, silent) {
       saveState();
     }
     allMistakeIds.delete(card.id);
+    $("quizCard").classList.remove("poor");
     $("quizCard").classList.add("good");
     $("cStatus").textContent = "✓ Правильно!";
     $("cStatus").className = "answer-status ok";
     $("cAns").textContent = card.en;
     $("cAns").className = "answer-en ok";
   } else {
+    if (cardOutcome === "bad") {
+      if (!silent) playSound("bad");
+      $("cStatus").textContent = feedbackText || "✗ Попробуй ещё раз";
+      $("cStatus").className = "answer-status bad";
+      return;
+    }
+    answered = true;
+    cardOutcome = "bad";
+    if (!silent) playSound("bad");
     bad++;
     streak = 0;
     sessionMistakes.push(card);
     allMistakeIds.add(card.id);
+    $("quizCard").classList.remove("good");
     $("quizCard").classList.add("poor");
     $("cStatus").textContent = feedbackText || "✗ Неверно";
     $("cStatus").className = "answer-status bad";
@@ -1850,7 +1871,7 @@ function markResult(isCorrect, card, feedbackText, silent) {
   $("goodNum").textContent = good;
   $("badNum").textContent = bad;
   const totalAns = good + bad;
-  $("accNum").textContent = Math.round((good / totalAns) * 100) + "%";
+  $("accNum").textContent = totalAns ? Math.round((good / totalAns) * 100) + "%" : "0%";
   $("progressBar").style.width = (((idx + 1) / deck.length) * 100) + "%";
   updateCounts();
 
@@ -1863,11 +1884,11 @@ function markResult(isCorrect, card, feedbackText, silent) {
 }
 
 function checkVoice(alts) {
-  if (idx >= deck.length || answered) return;
+  if (idx >= deck.length || cardOutcome === "ok") return;
   const c = deck[idx];
   setHeardText(alts[0], false);
   const ok = alts.some(a => matches(a, c));
-  markResult(ok, c, "✗ Попробуй ещё или смотри ответ");
+  markResult(ok, c, "✗ Попробуй ещё раз");
 }
 
 function checkTyped() {
@@ -1888,7 +1909,7 @@ function revealAnswer() {
   if (idx >= deck.length) return;
   const c = deck[idx];
   if (!answered) {
-    markResult(false, c, "Подсмотрено", true);
+    markResult(false, c, mode === "voice" ? "Подсмотрено — произнеси, чтобы засчитать" : "Подсмотрено", true);
   }
 }
 
