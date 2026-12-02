@@ -629,6 +629,10 @@
     box-shadow: 0 10px 28px rgba(255, 91, 110, 0.38);
   }
 
+  .btn-mic.listening.speaking {
+    box-shadow: 0 0 0 6px rgba(255, 91, 110, 0.24), 0 12px 32px rgba(255, 91, 110, 0.55);
+  }
+
   .btn-ghost {
     background: var(--bg-elev);
     border: 1px solid var(--line);
@@ -980,6 +984,7 @@
       <button class="chip" data-cat="degree" type="button">Степени</button>
       <div class="spacer"></div>
       <button class="chip" id="dirBtn" type="button" style="display:none">RU → EN</button>
+      <button class="chip" id="accentBtn" type="button" title="Акцент распознавания и озвучки">Акцент: US</button>
       <button class="chip" id="autoNextBtn" type="button" title="Автоматически переключать на следующую карточку после верного ответа">Автопереход: выкл</button>
       <button class="chip" id="shuffleBtn" type="button">
         <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
@@ -1366,7 +1371,8 @@ let state = {
   theme: "dark",
   autoNext: false,
   flipDir: "ru-en",
-  sound: true
+  sound: true,
+  accent: "en-US"
 };
 
 try {
@@ -1378,6 +1384,7 @@ try {
     state.autoNext = Boolean(saved.autoNext);
     state.flipDir = saved.flipDir === "en-ru" ? "en-ru" : "ru-en";
     state.sound = saved.sound !== false;
+    state.accent = saved.accent === "en-GB" ? "en-GB" : "en-US";
   }
 } catch (_) {}
 
@@ -1399,6 +1406,11 @@ let answered = false;
 let cardOutcome = null; // null | "bad" | "ok"
 let hintLevel = 0;
 let autoNextTimer = null;
+let isSpeaking = false;
+let speakTimer = null;
+let lastCardChangeAt = 0;
+let consumedResultIdx = -1;
+let cardPhraseBuf = [];
 
 // Theme & Sound Icon
 function applyTheme() {
@@ -1477,26 +1489,117 @@ function expandVariants(card) {
   return [...new Set(out)];
 }
 
+const ASR_ALIASES = {
+  enrol: ["enroll", "inroll", "unroll", "inrole", "inrol"],
+  core: ["cor", "corps", "car", "chore"],
+  term: ["turn", "turm"],
+  vault: ["volt", "fault", "walt", "bolt"],
+  wear: ["where", "ware"],
+  pave: ["pay", "paid", "wave"],
+  honour: ["honor", "owner"],
+  honor: ["honour", "owner"],
+  thesis: ["theses", "fesis"],
+  tutor: ["tudor", "tooter"],
+  tutorials: ["tutorial"],
+  tackle: ["taco", "tickle"],
+  smuggle: ["snuggle", "smoggle"],
+  high: ["hi"],
+  through: ["thru", "true"],
+  further: ["farther", "father"],
+  unified: ["uniform", "united"],
+  phd: ["ph", "page"],
+  bulb: ["ball", "bob"],
+  claim: ["clame", "climb"],
+  award: ["reward", "word", "ward"],
+  schedule: ["shedule", "skedule"],
+  dormitory: ["dormatory"],
+  curriculum: ["curricula", "cariculum"],
+  recognize: ["recognise"],
+  recognise: ["recognize"],
+  fe: ["f", "fee"]
+};
+
+function phonetic(word) {
+  let w = String(word || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) return "";
+  w = w
+    .replace(/^kn/, "n")
+    .replace(/^wr/, "r")
+    .replace(/ph/g, "f")
+    .replace(/ck/g, "k")
+    .replace(/qu/g, "kw")
+    .replace(/x/g, "ks")
+    .replace(/c(?=[eiy])/g, "s")
+    .replace(/c/g, "k")
+    .replace(/tch|ch|sh/g, "S")
+    .replace(/th/g, "t")
+    .replace(/dge|ge|gi|j/g, "j")
+    .replace(/igh/g, "i")
+    .replace(/ee|ea/g, "i")
+    .replace(/oo/g, "u")
+    .replace(/w/g, "v")
+    .replace(/z/g, "s");
+  if (w.length > 3 && w.endsWith("e")) w = w.slice(0, -1);
+  w = w.replace(/(.)\1+/g, "$1");
+  return w[0] + w.slice(1).replace(/[aeiouy]/g, "a");
+}
+
 function keywords(ans) {
   return norm(ans).split(" ").filter(w => w && !SKIP.has(w));
 }
 
-function wordMatches(spokenWord, targetWord) {
+function wordMatches(spokenWord, targetWord, isVoice) {
+  if (!spokenWord || !targetWord) return false;
   if (spokenWord === targetWord) return true;
   const stemLen = Math.max(4, targetWord.length - 2);
   if (targetWord.length >= 4 && spokenWord.startsWith(targetWord.slice(0, stemLen))) return true;
+  if (isVoice && spokenWord.length >= 4 && targetWord.startsWith(spokenWord)) return true;
   if (targetWord.length >= 5 && lev(spokenWord, targetWord) <= 1) return true;
+  if (isVoice && targetWord.length >= 8 && lev(spokenWord, targetWord) <= 2) return true;
+
+  if (isVoice) {
+    const aliases = ASR_ALIASES[targetWord];
+    if (aliases && aliases.includes(spokenWord)) return true;
+    if (Math.abs(spokenWord.length - targetWord.length) <= 3) {
+      const ps = phonetic(spokenWord);
+      const pt = phonetic(targetWord);
+      if (pt.length >= 3 && ps === pt) return true;
+      if (pt.length >= 4 && lev(ps, pt) <= 1) return true;
+    }
+  }
   return false;
 }
 
-function matches(transcript, card) {
+function matches(transcript, card, isVoice) {
   const words = norm(transcript).split(" ").filter(Boolean);
   if (!words.length) return false;
+  const compact = words.join("");
   const variants = expandVariants(card);
+
   return variants.some(v => {
     const ks = keywords(v);
     if (!ks.length) return false;
-    return ks.every(k => words.some(w => wordMatches(w, k)));
+
+    let matchedCount = 0;
+    for (const k of ks) {
+      if (words.some(w => wordMatches(w, k, isVoice))) matchedCount++;
+    }
+    if (matchedCount === ks.length) return true;
+
+    if (isVoice) {
+      if (ks.length === 1 && wordMatches(compact, ks[0], true)) return true;
+      const targetCompact = ks.join("");
+      if (targetCompact.length >= 4) {
+        if (compact.includes(targetCompact)) return true;
+        const maxDist = targetCompact.length >= 8 ? 2 : 1;
+        if (lev(compact, targetCompact) <= maxDist) return true;
+        const pc = phonetic(compact);
+        const pt = phonetic(targetCompact);
+        if (pt.length >= 4 && (pc === pt || (pt.length >= 6 && lev(pc, pt) <= 1))) return true;
+      }
+      if (ks.length >= 4 && matchedCount >= ks.length - 1 && words.length >= ks.length - 1) return true;
+    }
+    return false;
   });
 }
 
@@ -1512,12 +1615,22 @@ function cleanSpeakText(en) {
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
   try {
+    clearTimeout(speakTimer);
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(cleanSpeakText(text));
-    u.lang = "en-US";
+    u.lang = state.accent || "en-US";
     u.rate = 0.94;
+    u.onstart = () => { isSpeaking = true; };
+    u.onend = () => {
+      speakTimer = setTimeout(() => { isSpeaking = false; }, 220);
+    };
+    u.onerror = () => { isSpeaking = false; };
+    isSpeaking = true;
+    speakTimer = setTimeout(() => { isSpeaking = false; }, 4500);
     window.speechSynthesis.speak(u);
-  } catch (_) {}
+  } catch (_) {
+    isSpeaking = false;
+  }
 }
 
 // Soft Feedback Sounds (Web Audio API)
@@ -1628,35 +1741,70 @@ function setHeardText(msg, isInterim) {
 
 if (SR) {
   rec = new SR();
-  rec.lang = "en-US";
+  rec.lang = state.accent || "en-US";
   rec.continuous = true;
   rec.interimResults = true;
-  rec.maxAlternatives = 5;
+  rec.maxAlternatives = 10;
 
   rec.onstart = () => {
     isRecRunning = true;
+    consumedResultIdx = -1;
+  };
+
+  rec.onspeechstart = () => {
+    $("micBtn").classList.add("speaking");
+  };
+
+  rec.onspeechend = () => {
+    $("micBtn").classList.remove("speaking");
+  };
+
+  rec.onsoundend = () => {
+    $("micBtn").classList.remove("speaking");
   };
 
   rec.onresult = e => {
-    if (cardOutcome === "ok") return;
-    const res = e.results[e.results.length - 1];
+    if (isSpeaking || cardOutcome === "ok" || mode !== "voice" || idx >= deck.length) return;
+    if (Date.now() - lastCardChangeAt < 350) return;
+
+    const rIdx = e.results.length - 1;
+    if (rIdx <= consumedResultIdx) return;
+
+    const res = e.results[rIdx];
+    const alts = [...res].map(r => r.transcript.trim()).filter(Boolean);
+    if (!alts.length) return;
+
+    const combinedAlts = cardPhraseBuf.length
+      ? [...alts, ...alts.map(a => [...cardPhraseBuf, a].join(" "))]
+      : alts;
+
     if (!res.isFinal) {
-      setHeardText(res[0].transcript, true);
+      setHeardText(alts[0], true);
+      if (combinedAlts.some(a => matches(a, deck[idx], true))) {
+        consumedResultIdx = rIdx;
+        setHeardText(alts[0], false);
+        markResult(true, deck[idx]);
+      }
       return;
     }
-    const alts = [...res].map(r => r.transcript);
-    checkVoice(alts);
+
+    consumedResultIdx = rIdx;
+    cardPhraseBuf.push(alts[0]);
+    if (cardPhraseBuf.length > 3) cardPhraseBuf.shift();
+    checkVoice(combinedAlts, alts[0]);
   };
 
   rec.onend = () => {
     isRecRunning = false;
+    $("micBtn").classList.remove("speaking");
     if (wantListening) {
       clearTimeout(restartTimer);
       restartTimer = setTimeout(() => {
         if (wantListening && !isRecRunning) {
+          rec.lang = state.accent || "en-US";
           try { rec.start(); } catch (_) {}
         }
-      }, 220);
+      }, 180);
     }
   };
 
@@ -1664,6 +1812,11 @@ if (SR) {
     if (e.error === "not-allowed" || e.error === "service-not-allowed") {
       stopMic();
       setHeardText("Нет доступа к микрофону — разреши в Chrome (на file:// Chrome не сохраняет доступ)");
+    } else if (e.error === "audio-capture") {
+      stopMic();
+      setHeardText("Микрофон не найден — проверь подключение устройства");
+    } else if (e.error === "network") {
+      setHeardText("Ошибка сети при распознавании речи — проверь интернет");
     }
   };
 } else {
@@ -1677,7 +1830,7 @@ function stopMic() {
   if (rec && isRecRunning) {
     try { rec.stop(); } catch (_) {}
   }
-  $("micBtn").classList.remove("listening");
+  $("micBtn").classList.remove("listening", "speaking");
   $("micBtnText").textContent = "Сказать ответ";
 }
 
@@ -1737,6 +1890,8 @@ function render() {
   answered = false;
   cardOutcome = null;
   hintLevel = 0;
+  lastCardChangeAt = Date.now();
+  cardPhraseBuf = [];
 
   $("doneScreen").classList.remove("show");
   $("quizStage").style.display = mode === "flip" ? "none" : "block";
@@ -1883,11 +2038,11 @@ function markResult(isCorrect, card, feedbackText, silent) {
   }
 }
 
-function checkVoice(alts) {
+function checkVoice(alts, displayText) {
   if (idx >= deck.length || cardOutcome === "ok") return;
   const c = deck[idx];
-  setHeardText(alts[0], false);
-  const ok = alts.some(a => matches(a, c));
+  setHeardText(displayText || alts[0], false);
+  const ok = alts.some(a => matches(a, c, true));
   markResult(ok, c, "✗ Попробуй ещё раз");
 }
 
@@ -1901,7 +2056,7 @@ function checkTyped() {
   const val = $("typeInput").value.trim();
   if (!val) return;
   const c = deck[idx];
-  const ok = matches(val, c);
+  const ok = matches(val, c, false);
   markResult(ok, c, "✗ Правильный вариант:");
 }
 
@@ -2065,6 +2220,23 @@ $("dirBtn").onclick = () => {
   render();
 };
 
+function syncAccentBtn() {
+  $("accentBtn").textContent = "Акцент: " + (state.accent === "en-GB" ? "UK" : "US");
+}
+syncAccentBtn();
+
+$("accentBtn").onclick = () => {
+  state.accent = state.accent === "en-US" ? "en-GB" : "en-US";
+  saveState();
+  syncAccentBtn();
+  if (rec) {
+    rec.lang = state.accent;
+    if (wantListening && isRecRunning) {
+      try { rec.stop(); } catch (_) {}
+    }
+  }
+};
+
 $("themeBtn").onclick = () => {
   state.theme = state.theme === "dark" ? "light" : "dark";
   saveState();
@@ -2086,6 +2258,7 @@ $("micBtn").onclick = async () => {
   }
   if (!(await ensureMic())) return;
   wantListening = true;
+  rec.lang = state.accent || "en-US";
   if (!isRecRunning) {
     try { rec.start(); } catch (_) {}
   }
