@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Cards — Unit 2 &amp; Unit 4</title>
+<style>
+  :root {
+    --bg: #070911;
+    --bg-elev: rgba(20, 24, 38, 0.78);
+    --bg-elev-solid: #141826;
+    --bg-soft: rgba(30, 36, 56, 0.72);
+    --bg-hover: rgba(44, 52, 82, 0.85);
+    --line: rgba(130, 148, 210, 0.16);
+    --line-strong: rgba(130, 148, 210, 0.34);
+    --text: #eef1fa;
+    --muted: #98a2c2;
+    --accent: #7c9cff;
+    --accent-2: #a78bfa;
+    --accent-glow: rgba(124, 156, 255, 0.28);
+    --ok: #3fe0a8;
+    --ok-soft: rgba(63, 224, 168, 0.14);
+    --bad: #ff6b7a;
+    --bad-soft: rgba(255, 107, 122, 0.14);
+    --gold: #ffd166;
+    --gold-soft: rgba(255, 209, 102, 0.14);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    --radius: 24px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="light"] {
+    --bg: #f3f5fb;
+    --bg-elev: rgba(255, 255, 255, 0.88);
+    --bg-elev-solid: #ffffff;
+    --bg-soft: rgba(235, 240, 252, 0.85);
+    --bg-hover: rgba(223, 230, 248, 0.95);
+    --line: rgba(58, 76, 128, 0.14);
+    --line-strong: rgba(58, 76, 128, 0.28);
+    --text: #15192b;
+    --muted: #5a6482;
+    --accent: #4c6ef5;
+    --accent-2: #7950f2;
+    --accent-glow: rgba(76, 110, 245, 0.2);
+    --ok: #0ca678;
+    --ok-soft: rgba(12, 166, 120, 0.12);
+    --bad: #e03131;
+    --bad-soft: rgba(224, 49, 49, 0.11);
+    --gold: #d97706;
+    --gold-soft: rgba(217, 119, 6, 0.12);
+    --shadow: 0 20px 50px rgba(28, 39, 77, 0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 540px at 12% -8%, rgba(124, 156, 255, 0.18), transparent 60%),
+      radial-gradient(760px 520px at 92% 4%, rgba(167, 139, 250, 0.16), transparent 60%),
+      radial-gradient(700px 500px at 50% 105%, rgba(63, 224, 168, 0.11), transparent 65%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px 16px 64px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  [data-theme="light"] body,
+  body[data-theme="light"] {
+    background-image:
+      radial-gradient(900px 540px at 12% -8%, rgba(76, 110, 245, 0.12), transparent 60%),
+      radial-gradient(760px 520px at 92% 4%, rgba(121, 80, 242, 0.1), transparent 60%),
+      radial-gradient(700px 500px at 50% 105%, rgba(12, 166, 120, 0.08), transparent 65%);
+  }
+
+  button, input {
+    font: inherit;
+    color: inherit;
+  }
+
+  button { cursor: pointer; border: none; background: none; }
+
+  svg.ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .app {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 24px var(--accent-glow);
+  }
+
+  .brand h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .brand p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .pill-stat.flame { color: var(--gold); }
+  .pill-stat.learned { color: var(--ok); }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+  }
+
+  /* Mode Switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+    margin-bottom: 14px;
+  }
+
+  .mode-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .mode-tab:hover { color: var(--text); }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 8px 22px var(--accent-glow);
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .chip-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .chip.on {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .chip.toggle-on {
+    background: var(--ok-soft);
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+
+  .chip .cnt {
+    font-size: 11px;
+    opacity: 0.78;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(128, 140, 180, 0.18);
+  }
+
+  .spacer { flex: 1; }
+
+  /* Progress & Stats strip */
+  .progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .progress-meta b { color: var(--text); }
+  .progress-nums { display: flex; gap: 14px; font-weight: 600; }
+  .progress-nums .ok { color: var(--ok); }
+  .progress-nums .bad { color: var(--bad); }
+
+  .progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok));
+    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Card Stage */
+  .stage {
+    perspective: 1200px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow);
+    padding: 22px 26px 26px;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+
+  .card.good {
+    border-color: var(--ok);
+    box-shadow: 0 20px 55px rgba(63, 224, 168, 0.16);
+  }
+
+  .card.poor {
+    border-color: var(--bad);
+    box-shadow: 0 20px 55px rgba(255, 107, 122, 0.15);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .badge.u2 { color: var(--accent); border-color: rgba(124, 156, 255, 0.35); }
+  .badge.u4 { color: var(--accent-2); border-color: rgba(167, 139, 250, 0.35); }
+  .badge.mastered { color: var(--ok); background: var(--ok-soft); border-color: rgba(63, 224, 168, 0.35); }
+
+  .card-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: all 0.18s ease;
+  }
+
+  .tool-circle:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
+
+  .tool-circle.starred {
+    color: var(--gold);
+    background: var(--gold-soft);
+    border-color: rgba(255, 209, 102, 0.45);
+  }
+
+  .tool-circle.starred svg.ico { fill: currentColor; }
+
+  .card-body {
+    text-align: center;
+    padding: 20px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .prompt-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .word-main {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    max-width: 620px;
+  }
+
+  [data-theme="light"] .word-main { color: #b45309; }
+
+  .heard-box {
+    min-height: 24px;
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .heard-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .answer-block {
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .answer-status {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 999px;
+    display: none;
+  }
+
+  .answer-status.ok { display: inline-flex; color: var(--ok); background: var(--ok-soft); }
+  .answer-status.bad { display: inline-flex; color: var(--bad); background: var(--bad-soft); }
+
+  .answer-en {
+    font-size: clamp(20px, 3vw, 25px);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .answer-en.ok { color: var(--ok); }
+  .answer-en.bad { color: var(--bad); }
+
+  .answer-tr {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .note-box {
+    display: none;
+    margin-top: 6px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: left;
+    max-width: 580px;
+    width: 100%;
+    line-height: 1.5;
+  }
+
+  .note-box.show { display: block; }
+  .note-box b { color: var(--text); }
+
+  /* Mode specific controls inside card */
+  .typing-area {
+    display: none;
+    width: 100%;
+    max-width: 520px;
+    margin: 4px auto 0;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .typing-area.show { display: flex; }
+
+  .typing-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .text-input {
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line-strong);
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .text-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .hint-line {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    min-height: 18px;
+    letter-spacing: 0.04em;
+  }
+
+  /* 3D Flip Card Mode */
+  .flip-scene {
+    display: none;
+    perspective: 1200px;
+    min-height: 310px;
+  }
+
+  .flip-scene.show { display: block; }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 0.85, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .flip-inner.flipped { transform: rotateY(180deg); }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow);
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .flip-back {
+    transform: rotateY(180deg);
+    border-color: rgba(124, 156, 255, 0.35);
+  }
+
+  .flip-hint {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Controls row */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 10px 26px var(--accent-glow);
+    padding: 14px 26px;
+  }
+
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+
+  .btn-mic.listening {
+    background: linear-gradient(135deg, #ff5b6e, #ff7a59);
+    box-shadow: 0 10px 28px rgba(255, 91, 110, 0.38);
+  }
+
+  .btn-ghost {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background: var(--bg-hover);
+  }
+
+  .btn-ok {
+    background: var(--ok-soft);
+    border: 1px solid rgba(63, 224, 168, 0.45);
+    color: var(--ok);
+  }
+
+  .btn-bad {
+    background: var(--bad-soft);
+    border: 1px solid rgba(255, 107, 122, 0.45);
+    color: var(--bad);
+  }
+
+  /* Equalizer animation */
+  .eq {
+    display: none;
+    align-items: center;
+    gap: 3px;
+    height: 16px;
+  }
+
+  .listening .eq { display: inline-flex; }
+  .listening .mic-static-ico { display: none; }
+
+  .eq i {
+    display: block;
+    width: 3px;
+    height: 6px;
+    border-radius: 3px;
+    background: #fff;
+    animation: eqBar 0.75s ease-in-out infinite alternate;
+  }
+
+  .eq i:nth-child(2) { animation-delay: 0.15s; }
+  .eq i:nth-child(3) { animation-delay: 0.3s; }
+  .eq i:nth-child(4) { animation-delay: 0.45s; }
+
+  @keyframes eqBar {
+    from { height: 4px; opacity: 0.65; }
+    to { height: 16px; opacity: 1; }
+  }
+
+  /* Completion Screen */
+  .done {
+    display: none;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow);
+    padding: 36px 24px;
+    text-align: center;
+  }
+
+  .done.show { display: block; }
+
+  .ring-wrap {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 18px;
+  }
+
+  .ring-wrap svg { width: 132px; height: 132px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--bg-soft); stroke-width: 10; }
+  .ring-fg {
+    fill: none;
+    stroke: url(#ringGrad);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 339.292;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ring-pct {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  .done h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .done p { color: var(--muted); font-size: 14.5px; }
+
+  /* Footer hints */
+  .footer-note {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.55;
+  }
+
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text);
+  }
+
+  .warn-banner {
+    display: none;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    color: var(--text);
+    font-size: 12.5px;
+  }
+
+  .warn-banner.show { display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 14, 0.72);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 820px;
+    max-height: 88vh;
+    background: var(--bg-elev-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-head h2 { font-size: 18px; font-weight: 800; }
+
+  .modal-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 22px 0;
+    flex-wrap: wrap;
+  }
+
+  .modal-body {
+    padding: 16px 22px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    outline: none;
+  }
+
+  .search-input:focus { border-color: var(--accent); }
+
+  .dict-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dict-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+  }
+
+  .dict-en { font-weight: 700; font-size: 15px; color: var(--text); }
+  .dict-tr { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .dict-ru { font-size: 13.5px; color: var(--gold); margin-top: 2px; font-weight: 600; }
+  [data-theme="light"] .dict-ru { color: #b45309; }
+  .dict-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .dict-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .sheet-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+  }
+
+  .sheet-card h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .sheet-table th, .sheet-table td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .sheet-table th { color: var(--muted); font-weight: 700; font-size: 12px; }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  @media (max-width: 560px) {
+    .card, .flip-face { padding: 18px 16px 20px; min-height: 280px; }
+    .flip-scene, .flip-inner { min-height: 280px; }
+    .mode-tab { font-size: 13px; padding: 10px 8px; }
+    .typing-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </div>
+      <div>
+        <h1>English Cards</h1>
+        <p>Unit 2 (Higher Education) &amp; Unit 4 (Tech &amp; Science)</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="pill-stat flame" title="Серия правильных ответов">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span id="streakNum">0</span>
+      </div>
+      <div class="pill-stat learned" title="Выученные карточки">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="learnedCount">0 / 104</span>
+      </div>
+      <button class="icon-btn" id="openDictBtn" type="button">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Словарь</span>
+      </button>
+      <button class="icon-btn" id="soundBtn" type="button" title="Звуки ответов">
+        <svg class="ico" id="soundIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="Сменить тему">
+        <svg class="ico" id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="Режим тренировки">
+    <button class="mode-tab active" data-mode="voice" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      <span>Голосом</span>
+    </button>
+    <button class="mode-tab" data-mode="type" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+      <span>Ввод текста</span>
+    </button>
+    <button class="mode-tab" data-mode="flip" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+      <span>Карточки</span>
+    </button>
+  </div>
+
+  <div class="warn-banner" id="fileWarn">
+    Файл открыт локально (<code>file://</code>): Chrome не запоминает разрешение на микрофон для локальных файлов, поэтому может переспрашивать его. Опубликуйте папку на <b>Netlify Drop</b> или <b>GitHub Pages</b> (HTTPS) — тогда доступ спросит 1 раз, и сайт откроется с любого устройства.
+  </div>
+
+  <div class="filters">
+    <div class="chip-row" id="unitRow">
+      <button class="chip on" data-u="all" type="button">Все <span class="cnt" id="cntAll">104</span></button>
+      <button class="chip" data-u="2" type="button">Unit 2 <span class="cnt" id="cntU2">59</span></button>
+      <button class="chip" data-u="4" type="button">Unit 4 <span class="cnt" id="cntU4">45</span></button>
+      <button class="chip" data-u="fav" type="button">★ Избранные <span class="cnt" id="cntFav">0</span></button>
+      <button class="chip" data-u="err" type="button">Ошибки <span class="cnt" id="cntErr">0</span></button>
+    </div>
+
+    <div class="chip-row" id="catRow">
+      <button class="chip on" data-cat="all" type="button">Все части</button>
+      <button class="chip" data-cat="verb" type="button">Глаголы</button>
+      <button class="chip" data-cat="adj" type="button">Прилагательные</button>
+      <button class="chip" data-cat="noun" type="button">Существительные</button>
+      <button class="chip" data-cat="degree" type="button">Степени</button>
+      <div class="spacer"></div>
+      <button class="chip" id="dirBtn" type="button" style="display:none">RU → EN</button>
+      <button class="chip" id="autoNextBtn" type="button" title="Автоматически переключать на следующую карточку после верного ответа">Автопереход: выкл</button>
+      <button class="chip" id="shuffleBtn" type="button">
+        <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <span>Перемешать</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="progress-meta">
+    <span>Карточка <b id="posNum">1</b> из <b id="totalNum">104</b></span>
+    <div class="progress-nums">
+      <span class="ok">✓ <span id="goodNum">0</span></span>
+      <span class="bad">✗ <span id="badNum">0</span></span>
+      <span id="accNum">0%</span>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+
+  <!-- Standard Quiz Card (Voice & Typing) -->
+  <div class="stage" id="quizStage">
+    <div class="card" id="quizCard">
+      <div class="card-head">
+        <div class="badges">
+          <span class="badge" id="cUnitBadge">Unit 2</span>
+          <span class="badge" id="cCatBadge">Глагол</span>
+          <span class="badge mastered" id="cMasteredBadge" style="display:none">Выучено</span>
+        </div>
+        <div class="card-tools">
+          <button class="tool-circle" id="speakQuizBtn" type="button" title="Озвучить английское слово (S)">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button class="tool-circle" id="favQuizBtn" type="button" title="В избранное (F)">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="prompt-label">Скажите или переведите на английский</div>
+        <div class="word-main" id="cRu">...</div>
+
+        <div class="heard-box" id="cHeard"></div>
+
+        <div class="typing-area" id="typingArea">
+          <div class="typing-row">
+            <input type="text" class="text-input" id="typeInput" placeholder="Введите английский перевод..." autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="btn btn-primary" id="checkTypeBtn" type="button">Проверить</button>
+          </div>
+          <div class="hint-line" id="hintLine"></div>
+        </div>
+
+        <div class="answer-block">
+          <div class="answer-status" id="cStatus"></div>
+          <div class="answer-en" id="cAns"></div>
+          <div class="answer-tr" id="cTr"></div>
+        </div>
+
+        <div class="note-box" id="cNote"></div>
+      </div>
+
+      <div></div>
+    </div>
+  </div>
+
+  <!-- 3D Flip Card Stage -->
+  <div class="flip-scene" id="flipScene">
+    <div class="flip-inner" id="flipInner">
+      <div class="flip-face">
+        <div class="card-head">
+          <div class="badges">
+            <span class="badge" id="fUnitBadge">Unit 2</span>
+            <span class="badge" id="fCatBadge">Глагол</span>
+          </div>
+          <div class="card-tools">
+            <button class="tool-circle" id="favFlipBtn1" type="button" title="В избранное (F)">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="prompt-label" id="flipFrontLabel">Русский перевод</div>
+          <div class="word-main" id="flipFrontText">...</div>
+        </div>
+        <div class="flip-hint">Нажмите на карточку или пробел, чтобы перевернуть</div>
+      </div>
+
+      <div class="flip-face flip-back">
+        <div class="card-head">
+          <div class="badges">
+            <span class="badge" id="fUnitBadge2">Unit 2</span>
+            <span class="badge" id="fCatBadge2">Глагол</span>
+          </div>
+          <div class="card-tools">
+            <button class="tool-circle" id="speakFlipBtn" type="button" title="Озвучить (S)">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <button class="tool-circle" id="favFlipBtn2" type="button" title="В избранное (F)">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="prompt-label" id="flipBackLabel">Английский вариант</div>
+          <div class="answer-en" id="flipBackText">...</div>
+          <div class="answer-tr" id="flipBackTr"></div>
+          <div class="note-box" id="flipBackNote"></div>
+        </div>
+        <div class="flip-hint">Нажмите ещё раз, чтобы вернуть лицевую сторону</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Controls -->
+  <div class="controls" id="voiceControls">
+    <button class="btn btn-primary btn-mic" id="micBtn" type="button">
+      <svg class="ico mic-static-ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="micBtnText">Сказать ответ</span>
+    </button>
+    <button class="btn btn-ghost" id="showBtn" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Показать ответ</span>
+    </button>
+    <button class="btn btn-ghost" id="nextBtn" type="button">
+      <span>Дальше</span>
+      <svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+
+  <div class="controls" id="typeControls" style="display:none">
+    <button class="btn btn-ghost" id="hintBtn" type="button">Подсказка</button>
+    <button class="btn btn-ghost" id="showTypeBtn" type="button">Показать ответ</button>
+    <button class="btn btn-primary" id="nextTypeBtn" type="button">Дальше →</button>
+  </div>
+
+  <div class="controls" id="flipControls" style="display:none">
+    <button class="btn btn-bad" id="flipAgainBtn" type="button">✗ Повторить</button>
+    <button class="btn btn-ghost" id="flipTurnBtn" type="button">Перевернуть</button>
+    <button class="btn btn-ok" id="flipKnowBtn" type="button">✓ Знаю</button>
+  </div>
+
+  <!-- Completion Screen -->
+  <div class="done" id="doneScreen">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c9cff"/>
+            <stop offset="100%" stop-color="#3fe0a8"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="60" cy="60" r="54"/>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54"/>
+      </svg>
+      <div class="ring-pct" id="ringPct">0%</div>
+    </div>
+    <h2 id="doneTitle">Колода пройдена</h2>
+    <p id="doneText"></p>
+    <div class="controls" style="margin-top:22px">
+      <button class="btn btn-primary" id="restartErrBtn" type="button">Повторить ошибки</button>
+      <button class="btn btn-ghost" id="restartAllBtn" type="button">Пройти заново</button>
+      <button class="btn btn-ghost" id="restartShuffleBtn" type="button">Перемешать и снова</button>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <div><b>Голосовой режим:</b> лучше всего работает в Google Chrome. Служебные слова (<code>to</code>, <code>a</code>, <code>the</code>) и пояснения в скобках говорить не обязательно.</div>
+    <div><b>Горячие клавиши:</b> <span class="kbd">Space</span> микрофон / переворот карточки, <span class="kbd">Enter</span> проверить / дальше, <span class="kbd">→</span> дальше, <span class="kbd">S</span> озвучить, <span class="kbd">F</span> избранное.</div>
+  </div>
+</div>
+
+<!-- Dictionary & Cheat Sheet Modal -->
+<div class="modal-backdrop" id="dictModal" role="dialog" aria-modal="true" aria-labelledby="dictTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="dictTitle">Словарь и шпаргалка (104 слова)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="chip" id="resetProgressBtn" type="button">Сбросить прогресс</button>
+        <button class="tool-circle" id="closeDictBtn" type="button" title="Закрыть">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-tabs">
+      <button class="chip on" data-mtab="dict" type="button">Все слова</button>
+      <button class="chip" data-mtab="notes" type="button">Шпаргалка по Unit 2 (таблицы и предлоги)</button>
+    </div>
+    <div class="modal-body" id="modalDictBody">
+      <div class="search-row">
+        <input type="text" class="search-input" id="dictSearch" placeholder="Поиск по английскому, русскому или заметке...">
+        <button class="chip on" data-du="all" type="button">Все</button>
+        <button class="chip" data-du="2" type="button">Unit 2</button>
+        <button class="chip" data-du="4" type="button">Unit 4</button>
+        <button class="chip" data-du="fav" type="button">★ Избранные</button>
+      </div>
+      <div class="dict-list" id="dictList"></div>
+    </div>
+
+    <div class="modal-body" id="modalNotesBody" style="display:none">
+      <div class="sheet-card">
+        <h3>1. COMPLETE — два значения</h3>
+        <table class="sheet-table">
+          <tr><th>1. Заполнять (бланк заявления)</th><th>2. Завершить (обучение), окончить</th></tr>
+          <tr><td><code>to complete an application form</code><br><small>syn. to fill in [tə fɪl ɪn] an application form</small></td><td><code>to complete (education / master’s degree)</code></td></tr>
+        </table>
+      </div>
+
+      <div class="sheet-card">
+        <h3>2. ENROL (US: enroll) — предлоги</h3>
+        <table class="sheet-table">
+          <tr><th>Записаться (на курс)</th><th>Поступать (в колледж, вуз)</th><th>Зачислять кого-либо</th></tr>
+          <tr><td><code>to enrol on, for (Br) / in (AmE) a course</code></td><td><code>to enrol at / in college, university</code></td><td><code>to enrol smb on, for (Br) / in (AmE) smth</code></td></tr>
+        </table>
+      </div>
+
+      <div class="sheet-card">
+        <h3>3. PROVIDE — управление предлогами</h3>
+        <table class="sheet-table">
+          <tr><th>Без предлога</th><th>somebody WITH something</th><th>something TO somebody</th></tr>
+          <tr>
+            <td><code>provide information / accommodation</code></td>
+            <td><code>provides students with useful information</code></td>
+            <td><code>provides useful information to students</code></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sheet-card">
+        <h3>4. Глаголы со словом «exam»</h3>
+        <p style="font-size:13px;line-height:1.6">
+          • <b>to pass an exam</b> — сдать (<i>How Mike passed his exam remains a mystery.</i>)<br>
+          • <b>to fail an exam</b> — провалить (<i>I failed the college entrance exam.</i>)<br>
+          • <b>to retake an exam</b> — пересдать (<i>You can retake the exam if you do not like your score.</i>)
+        </p>
+      </div>
+
+      <div class="sheet-card">
+        <h3>5. Учёные степени и ступени образования</h3>
+        <table class="sheet-table">
+          <tr><th>Степень / ступень</th><th>Транскрипция</th><th>Значение и пояснение</th></tr>
+          <tr><td><b>Bachelor's Degree</b></td><td><code>[ˈbætʃələz dɪɡriː]</code></td><td>Степень бакалавра (первая университетская степень)</td></tr>
+          <tr><td><b>Master's Degree</b></td><td><code>[ˈmɑːstəz dɪɡriː]</code></td><td>Степень магистра (следующая степень после первой)</td></tr>
+          <tr><td><b>Doctorate (PhD)</b></td><td><code>[ˈdɒktərət dɪɡriː] [ˌpiː eɪtʃ ˈdiː]</code></td><td>Степень доктора / кандидата наук (высшая степень за исследования)</td></tr>
+          <tr><td><b>Associate degree</b></td><td><code>[əˈsəʊsiət / əˈsəʊʃiət dɪɡriː]</code></td><td>Степень младшего специалиста (только США: 2 года в community college)</td></tr>
+          <tr><td><b>Specialist degree</b></td><td><code>[ˈspeʃəlɪst dɪɡriː]</code></td><td>Степень специалиста (только РФ: соединяет элементы бакалавриата и магистратуры)</td></tr>
+          <tr><td><b>undergraduate degree/course</b></td><td><code>[ˌʌndəˈɡrædʒuət kɔːs]</code></td><td>Бакалавриат</td></tr>
+          <tr><td><b>graduate degree/course</b></td><td><code>[ˈɡrædʒuət kɔːs]</code></td><td>Магистратура</td></tr>
+          <tr><td><b>postgraduate degree/course</b></td><td><code>[ˌpəʊstˈɡrædʒuət kɔːs]</code></td><td>Аспирантура</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  // ---- Unit 2: Verbs and verb phrases (16) ----
+  {id:1, u:2, cat:"verb", ru:"посещать (лекции)", en:"to attend (lectures)", tr:"[tə əˈtend]", alt:["attend lectures","attend"]},
+  {id:2, u:2, cat:"verb", ru:"пропускать (лекции)", en:"to miss (lectures)", tr:"[tə mɪs]", alt:["miss lectures","miss"]},
+  {id:3, u:2, cat:"verb", ru:"присуждать (степень)", en:"to award (a degree)", tr:"[tə əˈwɔːd]", alt:["award a degree","award"]},
+  {id:4, u:2, cat:"verb", ru:"заполнять (бланк); завершать (обучение)", en:"to complete", tr:"[tə kəmˈpliːt]", alt:["complete","to fill in","fill in"], note:"1) заполнять: to complete / fill in an application form; 2) завершить: to complete education / master’s degree"},
+  {id:5, u:2, cat:"verb", ru:"проводить исследования", en:"to conduct research", tr:"[tə kənˈdʌkt rɪˈsɜːtʃ]", alt:["conduct research"]},
+  {id:6, u:2, cat:"verb", ru:"защитить диссертацию", en:"to defend a thesis", tr:"[tə dɪˈfend ə ˈθiːsɪs]", alt:["defend a thesis","defend thesis"]},
+  {id:7, u:2, cat:"verb", ru:"представить диссертацию", en:"to submit a thesis", tr:"[tə səbˈmɪt ə ˈθiːsɪs]", alt:["submit a thesis","submit thesis"]},
+  {id:8, u:2, cat:"verb", ru:"записаться (на курс); поступать (в вуз); зачислять", en:"to enrol", tr:"[tə ɪnˈrəʊl]", alt:["enrol","enroll","to enroll"], note:"US: enroll. На курс: enrol on/for (Br) / in (AmE) a course; в вуз: enrol at/in college; зачислять: enrol smb on/for/in smth"},
+  {id:9, u:2, cat:"verb", ru:"поступать в университет", en:"to enter (a university)", tr:"[tə ˈentə]", alt:["enter a university","enter university","enter"]},
+  {id:10, u:2, cat:"verb", ru:"окончить учебное заведение, получить диплом", en:"to graduate (from)", tr:"[tə ˈɡrædʒuət]", alt:["graduate from","graduate"], note:"Например: to graduate from Cambridge University"},
+  {id:11, u:2, cat:"verb", ru:"удовлетворять / соответствовать требованиям, потребностям / запросам", en:"to meet the needs / demands", tr:"[tə miːt]", alt:["meet the needs","meet the demands","meet needs","meet demands"]},
+  {id:12, u:2, cat:"verb", ru:"предоставлять", en:"to provide", tr:"[tə prəˈvaɪd]", alt:["provide"], note:"Предлоги: provide smth (без предлога); provide smb WITH smth; provide smth TO smb"},
+  {id:13, u:2, cat:"verb", ru:"арендовать, снимать (жильё / квартиру)", en:"to rent (accommodation / an apartment)", tr:"[tə rent]", alt:["rent","rent accommodation","rent an apartment"]},
+  {id:14, u:2, cat:"verb", ru:"сдать экзамен", en:"to pass an exam", tr:"[tə pɑːs ən ɪɡˈzæm]", alt:["pass an exam","pass exam","pass the exam"], note:"How Mike passed his exam remains a mystery."},
+  {id:15, u:2, cat:"verb", ru:"провалить экзамен", en:"to fail an exam", tr:"[tə feɪl ən ɪɡˈzæm]", alt:["fail an exam","fail exam","fail the exam"], note:"I failed the college entrance exam."},
+  {id:16, u:2, cat:"verb", ru:"пересдать экзамен", en:"to retake an exam", tr:"[tə ˌriːˈteɪk ən ɪɡˈzæm]", alt:["retake an exam","retake exam","retake the exam"], note:"You can retake the exam if you do not like your score."},
+
+  // ---- Unit 2: Adjectives (4) ----
+  {id:17, u:2, cat:"adj", ru:"обязательный (курс / предмет)", en:"compulsory", tr:"[kəmˈpʌlsərɪ]", alt:["compulsory course","compulsory subject"]},
+  {id:18, u:2, cat:"adj", ru:"основной, базовый (предмет / программа)", en:"core", tr:"[kɔː / kɔː(r)]", alt:["core subjects","core curriculum"]},
+  {id:19, u:2, cat:"adj", ru:"факультативный (курс / предмет), по выбору", en:"elective", tr:"[ɪˈlektɪv]", alt:["elective course","elective subject"]},
+  {id:20, u:2, cat:"adj", ru:"(поступление) на конкурсной основе", en:"competitive", tr:"[kəmˈpetɪtɪv]", alt:["competitive admission"]},
+
+  // ---- Unit 2: Nouns and noun phrases (31) ----
+  {id:21, u:2, cat:"noun", ru:"успеваемость", en:"academic performance", tr:"[ˌækəˈdemɪk pəˈfɔːməns]"},
+  {id:22, u:2, cat:"noun", ru:"поступление, приём", en:"admission", tr:"[ədˈmɪʃən]"},
+  {id:23, u:2, cat:"noun", ru:"абитуриент", en:"applicant", tr:"[ˈæplɪkənt]"},
+  {id:24, u:2, cat:"noun", ru:"прикладная наука", en:"applied science", tr:"[əˈplaɪd saɪəns]"},
+  {id:25, u:2, cat:"noun", ru:"ученичество, стажировка", en:"apprenticeship", tr:"[əˈprentɪʃɪp]"},
+  {id:26, u:2, cat:"noun", ru:"курс переподготовки", en:"conversion course", tr:"[kənˈvɜːʃən kɔːs]"},
+  {id:27, u:2, cat:"noun", ru:"учебная программа", en:"curriculum", tr:"[kəˈrɪkjələm]"},
+  {id:28, u:2, cat:"noun", ru:"дипломная, выпускная работа", en:"degree paper", tr:"[dɪˈɡriː ˈpeɪpə]"},
+  {id:29, u:2, cat:"noun", ru:"студенческое общежитие", en:"dormitory", tr:"[ˈdɔːmətri]", alt:["dorm"], note:"Разговорная форма: dorm"},
+  {id:30, u:2, cat:"noun", ru:"дистанционная форма обучения", en:"e-learning", tr:"[ˈiː ˌlɜːnɪŋ]", alt:["e learning","elearning","correspondence course"], note:"Также: correspondence course [kɒrəˈspɒndəns ˌkɔːs]"},
+  {id:31, u:2, cat:"noun", ru:"колледж профессионального образования", en:"Further Education (FE) college", tr:"[ˈfɜːðə ˌedʒuˈkeɪʃn ˈkɒlɪdʒ]", alt:["further education college","fe college","vocational college"], note:"Также: vocational college"},
+  {id:32, u:2, cat:"noun", ru:"выпускные, итоговые экзамены", en:"final exams", tr:"[ˈfaɪn(ə)l ɪɡˈzæmz]", alt:["finals","final exam"], note:"Разговорная форма: finals"},
+  {id:33, u:2, cat:"noun", ru:"выпускник", en:"graduate", tr:"[ˈɡrædʒuət]"},
+  {id:34, u:2, cat:"noun", ru:"одногруппник", en:"groupmate", tr:"[ˈɡruːpmeɪt]", alt:["group mate"]},
+  {id:35, u:2, cat:"noun", ru:"практический опыт", en:"hands-on / practical experience", tr:"[ˌhændz ˈɒn / ˈpræktɪkl ɪkˈspɪəriəns]", alt:["hands on experience","practical experience"]},
+  {id:36, u:2, cat:"noun", ru:"высшее учебное заведение (вуз)", en:"higher education institution", tr:"[ˈhaɪə edjʊˈkeɪʃn ɪnstɪˈtjuːʃn]"},
+  {id:37, u:2, cat:"noun", ru:"гуманитарные науки, предметы", en:"humanities", tr:"[hjuːˈmænətiz]"},
+  {id:38, u:2, cat:"noun", ru:"рынок труда", en:"job market", tr:"[ʤɒb ˈmɑːkɪt]"},
+  {id:39, u:2, cat:"noun", ru:"ведущее направление подготовки, основной предмет", en:"major", tr:"[ˈmeɪdʒə]"},
+  {id:40, u:2, cat:"noun", ru:"вечерняя форма обучения", en:"part-time study", tr:"[pɑːt taɪm ˈstʌdɪ]", alt:["part time study"]},
+  {id:41, u:2, cat:"noun", ru:"дневная форма обучения", en:"full-time study", tr:"[ful taɪm ˈstʌdɪ]", alt:["full time study"]},
+  {id:42, u:2, cat:"noun", ru:"требование", en:"requirement", tr:"[rɪˈkwaɪəmənt]"},
+  {id:43, u:2, cat:"noun", ru:"комбинированное обучение, смешанный курс", en:"sandwich course", tr:"[ˈsænwɪdʒ kɔːs]", note:"От 6 месяцев до 2 лет при техническом колледже: учёба чередуется с работой на предприятии"},
+  {id:44, u:2, cat:"noun", ru:"расписание", en:"schedule", tr:"[ˈʃedjuːl] (BrE) / [ˈskedʒuːl] (AmE)"},
+  {id:45, u:2, cat:"noun", ru:"стипендия", en:"scholarship", tr:"[ˈskɒləʃɪp]"},
+  {id:46, u:2, cat:"noun", ru:"среднее общее образование", en:"secondary education", tr:"[ˈsekəndrɪ ˌedʒuˈkeɪʃn]"},
+  {id:47, u:2, cat:"noun", ru:"семестр", en:"term", tr:"[tɜːm]"},
+  {id:48, u:2, cat:"noun", ru:"плата за обучение", en:"tuition fees", tr:"[tjuːˈɪʃn fiːz]", alt:["tuition fee"]},
+  {id:49, u:2, cat:"noun", ru:"преподаватель-куратор", en:"tutor", tr:"[ˈtjuːtə(r)]"},
+  {id:50, u:2, cat:"noun", ru:"семинары-консультации с тьютором в малой группе", en:"tutorials", tr:"[tjuːˈtɔːrɪəlz]", alt:["tutorial"]},
+  {id:51, u:2, cat:"noun", ru:"ЕГЭ (Единый государственный экзамен)", en:"Unified / Uniform State Exam", tr:"[ˈjuːnɪfaɪd / ˈjuːnɪfɔːm steɪt ɪɡˈzæm]", alt:["unified state exam","uniform state exam"]},
+
+  // ---- Unit 2: Higher Education Degrees & Stages (8) ----
+  {id:52, u:2, cat:"degree", ru:"степень бакалавра", en:"Bachelor's degree", tr:"[ˈbætʃələz dɪɡriː]", alt:["bachelors degree","bachelor degree"], note:"Первая степень, которую получают в университете"},
+  {id:53, u:2, cat:"degree", ru:"степень магистра", en:"Master's degree", tr:"[ˈmɑːstəz dɪɡriː]", alt:["masters degree","master degree"], note:"Следующая университетская степень после первой"},
+  {id:54, u:2, cat:"degree", ru:"степень доктора (кандидата) наук", en:"Doctorate (PhD)", tr:"[ˈdɒktərət dɪɡriː] [ˌpiː eɪtʃ ˈdiː]", alt:["doctorate","doctorate degree","phd"], note:"Высшая степень за научные исследования; в РФ приравнивается к кандидату наук"},
+  {id:55, u:2, cat:"degree", ru:"степень младшего специалиста (ассоциата наук)", en:"Associate degree", tr:"[əˈsəʊsiət / əˈsəʊʃiət dɪɡriː]", note:"В США: 2 года обучения в community college"},
+  {id:56, u:2, cat:"degree", ru:"степень специалиста", en:"Specialist degree", tr:"[ˈspeʃəlɪst dɪɡriː]", note:"В России: квалификация, объединяющая элементы бакалавриата и магистратуры"},
+  {id:57, u:2, cat:"degree", ru:"бакалавриат", en:"undergraduate degree / course", tr:"[ˌʌndəˈɡrædʒuət kɔːs]", alt:["undergraduate course","undergraduate degree","undergraduate"]},
+  {id:58, u:2, cat:"degree", ru:"магистратура", en:"graduate degree / course", tr:"[ˈɡrædʒuət kɔːs]", alt:["graduate course","graduate degree"]},
+  {id:59, u:2, cat:"degree", ru:"аспирантура", en:"postgraduate degree / course", tr:"[ˌpəʊstˈɡrædʒuət kɔːs]", alt:["postgraduate course","postgraduate degree","postgraduate"]},
+
+  // ---- Unit 4: Verbs and verb phrases (18) ----
+  {id:60, u:4, cat:"verb", ru:"согласиться на стажировку", en:"to accept an apprenticeship", tr:"[tuː əkˈsept ən əˈprentɪʃɪp]"},
+  {id:61, u:4, cat:"verb", ru:"участвовать в чём-либо, быть вовлечённым во что-либо", en:"to be involved in something", tr:"[tuː biː ɪnˈvɒlvd ɪn ˈsʌmθɪŋ]", alt:["be involved in","involved in"]},
+  {id:62, u:4, cat:"verb", ru:"утверждать, заявлять", en:"to claim", tr:"[tuː kleɪm]"},
+  {id:63, u:4, cat:"verb", ru:"исследовать", en:"to explore", tr:"[tuː ɪkˈsplɔː(r)]"},
+  {id:64, u:4, cat:"verb", ru:"привлекать внимание", en:"to generate attention", tr:"[tuː ˈdʒenəreɪt əˈtenʃn]"},
+  {id:65, u:4, cat:"verb", ru:"чтить, почитать", en:"to honour", tr:"[tuː ˈɒnə(r)]", alt:["to honor","honor","honour"]},
+  {id:66, u:4, cat:"verb", ru:"изобретать", en:"to invent", tr:"[tuː ɪnˈvent]"},
+  {id:67, u:4, cat:"verb", ru:"гнаться, поспевать за (чем-либо)", en:"to keep up with (something)", tr:"[tuː kiːp ʌp wɪð]", alt:["keep up with","keep up"]},
+  {id:68, u:4, cat:"verb", ru:"заложить основы", en:"to lay the foundation(s)", tr:"[tuː leɪ ðə faʊnˈdeɪʃən(z)]", alt:["lay the foundation","lay the foundations"]},
+  {id:69, u:4, cat:"verb", ru:"превосходить (по техническим характеристикам), опережать", en:"to outperform", tr:"[tuː ˌaʊt.pəˈfɔː(r)m]"},
+  {id:70, u:4, cat:"verb", ru:"проложить путь (для/к)", en:"to pave the way (for/to)", tr:"[tuː ˈpeɪv ðə weɪ]", alt:["pave the way"]},
+  {id:71, u:4, cat:"verb", ru:"прогнозировать, предсказывать", en:"to predict", tr:"[tuː prɪˈdɪkt]"},
+  {id:72, u:4, cat:"verb", ru:"приобрести права", en:"to purchase the rights", tr:"[tuː ˈpɜː(r)tʃəs ðə raɪts]"},
+  {id:73, u:4, cat:"verb", ru:"выражать признание", en:"to recognize", tr:"[tuː ˈrekəɡnaɪz]", alt:["to recognise","recognise"]},
+  {id:74, u:4, cat:"verb", ru:"поделиться рецептом", en:"to share the recipe", tr:"[tuː ʃeə(r) ðə ˈresəpi]"},
+  {id:75, u:4, cat:"verb", ru:"заниматься контрабандой", en:"to smuggle", tr:"[tuː ˈsmʌɡl]"},
+  {id:76, u:4, cat:"verb", ru:"взяться за дело, решить", en:"to tackle", tr:"[tuː ˈtækəl]"},
+  {id:77, u:4, cat:"verb", ru:"изнашиваться", en:"to wear down", tr:"[tuː weə(r) daʊn]"},
+
+  // ---- Unit 4: Adjectives (3) ----
+  {id:78, u:4, cat:"adj", ru:"доступный", en:"accessible", tr:"[əkˈsesəbl]"},
+  {id:79, u:4, cat:"adj", ru:"существенный, необходимый", en:"essential", tr:"[ɪˈsenʃl]"},
+  {id:80, u:4, cat:"adj", ru:"совершающий прорыв, новаторский", en:"groundbreaking", tr:"[ˈɡraʊndbreɪkɪŋ]", alt:["ground breaking"]},
+
+  // ---- Unit 4: Nouns and noun phrases (24) ----
+  {id:81, u:4, cat:"noun", ru:"достижение", en:"achievement", tr:"[əˈtʃiːvmənt]"},
+  {id:82, u:4, cat:"noun", ru:"приложение, применение", en:"application", tr:"[ˌæplɪˈkeɪʃn]"},
+  {id:83, u:4, cat:"noun", ru:"искусственный интеллект", en:"artificial intelligence", tr:"[ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns]", alt:["ai"]},
+  {id:84, u:4, cat:"noun", ru:"конвейер", en:"assembly line", tr:"[əˈsembli laɪn]"},
+  {id:85, u:4, cat:"noun", ru:"попытка", en:"attempt", tr:"[əˈtempt]"},
+  {id:86, u:4, cat:"noun", ru:"награда, премия", en:"award", tr:"[əˈwɔːd]"},
+  {id:87, u:4, cat:"noun", ru:"прорыв", en:"breakthrough", tr:"[ˈbreɪkθruː]"},
+  {id:88, u:4, cat:"noun", ru:"вклад", en:"contribution", tr:"[ˌkɒntrɪˈbjuːʃn]"},
+  {id:89, u:4, cat:"noun", ru:"удобство; устройство", en:"convenience", tr:"[kənˈviːniəns]"},
+  {id:90, u:4, cat:"noun", ru:"краеугольный камень, фундамент, основа", en:"cornerstone", tr:"[ˈkɔːnəstəʊn]"},
+  {id:91, u:4, cat:"noun", ru:"открытие", en:"discovery", tr:"[dɪˈskʌvəri]"},
+  {id:92, u:4, cat:"noun", ru:"эффективность", en:"efficiency", tr:"[ɪˈfɪʃnsi]"},
+  {id:93, u:4, cat:"noun", ru:"продуманная маркетинговая кампания", en:"elaborate marketing campaign", tr:"[ɪˈlæbərət ˈmɑːkɪtɪŋ kæmˈpeɪn]"},
+  {id:94, u:4, cat:"noun", ru:"двигатель", en:"engine", tr:"[ˈendʒɪn]"},
+  {id:95, u:4, cat:"noun", ru:"предприятие", en:"enterprise", tr:"[ˈentəpraɪz]"},
+  {id:96, u:4, cat:"noun", ru:"основатель", en:"founder", tr:"[ˈfaʊndə(r)]"},
+  {id:97, u:4, cat:"noun", ru:"высокотехнологичные функции безопасности", en:"high-tech security features", tr:"[ˌhaɪ ˈtek sɪˈkjʊərəti ˈfiːtʃə(r)s]", alt:["high tech security features","hightech security features"]},
+  {id:98, u:4, cat:"noun", ru:"влияние", en:"impact", tr:"[ˈɪmpækt]"},
+  {id:99, u:4, cat:"noun", ru:"изобретение", en:"invention", tr:"[ɪnˈvenʃən]"},
+  {id:100, u:4, cat:"noun", ru:"наследие", en:"legacy", tr:"[ˈleɡəsi]"},
+  {id:101, u:4, cat:"noun", ru:"электрическая лампочка", en:"light bulb", tr:"[ˈlaɪt bʌlb]", alt:["lightbulb"]},
+  {id:102, u:4, cat:"noun", ru:"производственная мощь", en:"manufacturing might", tr:"[ˌmænjuˈfæktʃərɪŋ maɪt]"},
+  {id:103, u:4, cat:"noun", ru:"хранилище", en:"vault", tr:"[vɔːlt]"},
+  {id:104, u:4, cat:"noun", ru:"транспортное средство", en:"vehicle", tr:"[ˈviːəkl]"}
+];
+
+const CAT_LABELS = { verb:"Глагол", adj:"Прилаг.", noun:"Существ.", degree:"Степень" };
+const STORE_KEY = "english_cards_v2_state";
+
+const $ = id => document.getElementById(id);
+
+let state = {
+  starred: [],
+  mastered: [],
+  theme: "dark",
+  autoNext: false,
+  flipDir: "ru-en",
+  sound: true
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    state.starred = Array.isArray(saved.starred) ? saved.starred : [];
+    state.mastered = Array.isArray(saved.mastered) ? saved.mastered : [];
+    state.theme = saved.theme === "light" ? "light" : "dark";
+    state.autoNext = Boolean(saved.autoNext);
+    state.flipDir = saved.flipDir === "en-ru" ? "en-ru" : "ru-en";
+    state.sound = saved.sound !== false;
+  }
+} catch (_) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+let mode = "voice"; // voice | type | flip
+let unitFilter = "all"; // all | 2 | 4 | fav | err
+let catFilter = "all"; // all | verb | adj | noun | degree
+let deck = [];
+let idx = 0;
+let good = 0;
+let bad = 0;
+let streak = 0;
+let sessionMistakes = [];
+let allMistakeIds = new Set();
+let answered = false;
+let hintLevel = 0;
+let autoNextTimer = null;
+
+// Theme & Sound Icon
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  $("themeIcon").innerHTML = state.theme === "light"
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+}
+applyTheme();
+
+function applySoundIcon() {
+  $("soundBtn").title = state.sound ? "Звуки: вкл" : "Звуки: выкл";
+  $("soundBtn").style.opacity = state.sound ? "1" : "0.58";
+  $("soundIcon").innerHTML = state.sound
+    ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'
+    : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>';
+}
+applySoundIcon();
+
+if (location.protocol === "file:") {
+  $("fileWarn").classList.add("show");
+}
+
+// Text normalization and fuzzy matching
+const SKIP = new Set(["to","a","an","the","of","in","on","for","with","from","at","by","something","smb","smth"]);
+
+function norm(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/-/g, " ")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function lev(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const dp = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const tmp = dp[j];
+      dp[j] = a[i - 1] === b[j - 1]
+        ? prev
+        : 1 + Math.min(prev, dp[j], dp[j - 1]);
+      prev = tmp;
+    }
+  }
+  return dp[n];
+}
+
+function expandVariants(card) {
+  const raw = [card.en, ...(card.alt || [])];
+  const out = [];
+  for (const item of raw) {
+    // Strip parenthetical hints, e.g. "to attend (lectures)" -> also "to attend"
+    const noParens = item.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    const withParensContent = item.replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+    const candidates = [noParens, withParensContent];
+    for (const c of candidates) {
+      if (c.includes("/")) {
+        c.split("/").forEach(part => {
+          const p = part.trim();
+          if (p) out.push(p);
+        });
+      } else if (c) {
+        out.push(c);
+      }
+    }
+  }
+  return [...new Set(out)];
+}
+
+function keywords(ans) {
+  return norm(ans).split(" ").filter(w => w && !SKIP.has(w));
+}
+
+function wordMatches(spokenWord, targetWord) {
+  if (spokenWord === targetWord) return true;
+  const stemLen = Math.max(4, targetWord.length - 2);
+  if (targetWord.length >= 4 && spokenWord.startsWith(targetWord.slice(0, stemLen))) return true;
+  if (targetWord.length >= 5 && lev(spokenWord, targetWord) <= 1) return true;
+  return false;
+}
+
+function matches(transcript, card) {
+  const words = norm(transcript).split(" ").filter(Boolean);
+  if (!words.length) return false;
+  const variants = expandVariants(card);
+  return variants.some(v => {
+    const ks = keywords(v);
+    if (!ks.length) return false;
+    return ks.every(k => words.some(w => wordMatches(w, k)));
+  });
+}
+
+// TTS Pronunciation
+function cleanSpeakText(en) {
+  return en
+    .replace(/\(([^)]+)\)/g, " $1 ")
+    .replace(/\/.*$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(cleanSpeakText(text));
+    u.lang = "en-US";
+    u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+  } catch (_) {}
+}
+
+// Soft Feedback Sounds (Web Audio API)
+let audioCtx = null;
+
+function getAudioCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === "suspended") {
+    try { audioCtx.resume(); } catch (_) {}
+  }
+  return audioCtx;
+}
+
+function tone(ctx, freq, startOffset, duration, peakGain, waveType) {
+  const t0 = ctx.currentTime + startOffset;
+  const osc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+
+  osc.type = waveType || "sine";
+  osc.frequency.setValueAtTime(freq, t0);
+
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(1800, t0);
+
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.linearRampToValueAtTime(peakGain, t0 + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(t0);
+  osc.stop(t0 + duration + 0.02);
+}
+
+function playSound(type) {
+  if (!state.sound) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (type === "ok") {
+      tone(ctx, 523.25, 0, 0.24, 0.09, "sine");
+      tone(ctx, 659.25, 0.085, 0.30, 0.10, "sine");
+    } else if (type === "bad") {
+      tone(ctx, 329.63, 0, 0.20, 0.075, "sine");
+      tone(ctx, 261.63, 0.095, 0.24, 0.075, "sine");
+    } else if (type === "done") {
+      tone(ctx, 523.25, 0, 0.25, 0.08, "sine");
+      tone(ctx, 659.25, 0.09, 0.28, 0.085, "sine");
+      tone(ctx, 783.99, 0.18, 0.42, 0.09, "sine");
+    }
+  } catch (_) {}
+}
+
+// Speech Recognition
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+let wantListening = false;
+let micReady = false;
+let isRecRunning = false;
+let restartTimer = null;
+
+async function ensureMic() {
+  if (micReady) return true;
+  if (location.protocol === "file:") {
+    micReady = true;
+    return true;
+  }
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      const perm = await navigator.permissions.query({ name: "microphone" });
+      if (perm.state === "granted") {
+        micReady = true;
+        return true;
+      }
+    } catch (_) {}
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setHeardText("Микрофон недоступен в этом браузере");
+    return false;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach(t => t.stop());
+    micReady = true;
+    return true;
+  } catch (_) {
+    setHeardText("Нет доступа к микрофону — разреши в настройках браузера");
+    return false;
+  }
+}
+
+function setHeardText(msg, isInterim) {
+  const box = $("cHeard");
+  box.textContent = "";
+  if (!msg) return;
+  const label = document.createTextNode(isInterim ? "Слушаю: " : "Услышал: ");
+  const pill = document.createElement("span");
+  pill.className = "heard-pill";
+  pill.textContent = msg;
+  box.appendChild(label);
+  box.appendChild(pill);
+}
+
+if (SR) {
+  rec = new SR();
+  rec.lang = "en-US";
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 5;
+
+  rec.onstart = () => {
+    isRecRunning = true;
+  };
+
+  rec.onresult = e => {
+    const res = e.results[e.results.length - 1];
+    if (!res.isFinal) {
+      setHeardText(res[0].transcript, true);
+      return;
+    }
+    const alts = [...res].map(r => r.transcript);
+    checkVoice(alts);
+  };
+
+  rec.onend = () => {
+    isRecRunning = false;
+    if (wantListening) {
+      clearTimeout(restartTimer);
+      restartTimer = setTimeout(() => {
+        if (wantListening && !isRecRunning) {
+          try { rec.start(); } catch (_) {}
+        }
+      }, 220);
+    }
+  };
+
+  rec.onerror = e => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      stopMic();
+      setHeardText("Нет доступа к микрофону — разреши в Chrome (на file:// Chrome не сохраняет доступ)");
+    }
+  };
+} else {
+  $("micBtn").disabled = true;
+  $("micBtnText").textContent = "Голос доступен в Chrome";
+}
+
+function stopMic() {
+  clearTimeout(restartTimer);
+  wantListening = false;
+  if (rec && isRecRunning) {
+    try { rec.stop(); } catch (_) {}
+  }
+  $("micBtn").classList.remove("listening");
+  $("micBtnText").textContent = "Сказать ответ";
+}
+
+// Counts & Filters
+function updateCounts() {
+  $("cntAll").textContent = CARDS.length;
+  $("cntU2").textContent = CARDS.filter(c => c.u === 2).length;
+  $("cntU4").textContent = CARDS.filter(c => c.u === 4).length;
+  $("cntFav").textContent = state.starred.length;
+  $("cntErr").textContent = allMistakeIds.size;
+  $("learnedCount").textContent = state.mastered.length + " / " + CARDS.length;
+  $("streakNum").textContent = streak;
+}
+
+function buildDeck(keepOrderShuffle) {
+  clearTimeout(autoNextTimer);
+  deck = CARDS.filter(c => {
+    if (unitFilter === "2" && c.u !== 2) return false;
+    if (unitFilter === "4" && c.u !== 4) return false;
+    if (unitFilter === "fav" && !state.starred.includes(c.id)) return false;
+    if (unitFilter === "err" && !allMistakeIds.has(c.id)) return false;
+    if (catFilter !== "all" && c.cat !== catFilter) return false;
+    return true;
+  });
+  if (keepOrderShuffle) shuffleArray(deck);
+  idx = 0;
+  good = 0;
+  bad = 0;
+  sessionMistakes = [];
+  render();
+}
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function syncFavButtons(cardId) {
+  const isStar = state.starred.includes(cardId);
+  [$("favQuizBtn"), $("favFlipBtn1"), $("favFlipBtn2")].forEach(btn => {
+    btn.classList.toggle("starred", isStar);
+  });
+}
+
+function render() {
+  clearTimeout(autoNextTimer);
+  updateCounts();
+
+  if (idx >= deck.length) {
+    finish();
+    return;
+  }
+
+  const c = deck[idx];
+  answered = false;
+  hintLevel = 0;
+
+  $("doneScreen").classList.remove("show");
+  $("quizStage").style.display = mode === "flip" ? "none" : "block";
+  $("flipScene").classList.toggle("show", mode === "flip");
+
+  $("voiceControls").style.display = mode === "voice" ? "flex" : "none";
+  $("typeControls").style.display = mode === "type" ? "flex" : "none";
+  $("flipControls").style.display = mode === "flip" ? "flex" : "none";
+  $("dirBtn").style.display = mode === "flip" ? "inline-flex" : "none";
+  $("autoNextBtn").style.display = mode === "flip" ? "none" : "inline-flex";
+
+  $("posNum").textContent = idx + 1;
+  $("totalNum").textContent = deck.length;
+  $("goodNum").textContent = good;
+  $("badNum").textContent = bad;
+  const totalAns = good + bad;
+  $("accNum").textContent = totalAns ? Math.round((good / totalAns) * 100) + "%" : "0%";
+  $("progressBar").style.width = ((idx / deck.length) * 100) + "%";
+
+  syncFavButtons(c.id);
+
+  // Quiz Card
+  const uClass = c.u === 2 ? "badge u2" : "badge u4";
+  $("cUnitBadge").className = uClass;
+  $("cUnitBadge").textContent = "Unit " + c.u;
+  $("cCatBadge").textContent = CAT_LABELS[c.cat] || c.cat;
+  $("cMasteredBadge").style.display = state.mastered.includes(c.id) ? "inline-flex" : "none";
+
+  $("quizCard").className = "card";
+  $("cRu").textContent = c.ru;
+  $("cHeard").textContent = "";
+  $("cStatus").className = "answer-status";
+  $("cStatus").textContent = "";
+  $("cAns").className = "answer-en";
+  $("cAns").textContent = "";
+  $("cTr").textContent = "";
+  $("cNote").className = "note-box";
+  $("cNote").textContent = "";
+
+  $("typingArea").classList.toggle("show", mode === "type");
+  $("hintLine").textContent = "";
+  $("typeInput").value = "";
+  if (mode === "type") {
+    setTimeout(() => $("typeInput").focus(), 20);
+  }
+
+  // Flip Card
+  $("flipInner").classList.remove("flipped");
+  $("fUnitBadge").className = uClass;
+  $("fUnitBadge").textContent = "Unit " + c.u;
+  $("fUnitBadge2").className = uClass;
+  $("fUnitBadge2").textContent = "Unit " + c.u;
+  $("fCatBadge").textContent = CAT_LABELS[c.cat] || c.cat;
+  $("fCatBadge2").textContent = CAT_LABELS[c.cat] || c.cat;
+
+  if (state.flipDir === "ru-en") {
+    $("flipFrontLabel").textContent = "Русский перевод";
+    $("flipFrontText").textContent = c.ru;
+    $("flipBackLabel").textContent = "Английский вариант";
+    $("flipBackText").textContent = c.en;
+    $("flipBackTr").textContent = c.tr;
+  } else {
+    $("flipFrontLabel").textContent = "English";
+    $("flipFrontText").textContent = c.en;
+    $("flipBackLabel").textContent = "Перевод и транскрипция";
+    $("flipBackText").textContent = c.ru;
+    $("flipBackTr").textContent = c.tr;
+  }
+  if (c.note) {
+    $("flipBackNote").textContent = "💡 " + c.note;
+    $("flipBackNote").classList.add("show");
+  } else {
+    $("flipBackNote").textContent = "";
+    $("flipBackNote").classList.remove("show");
+  }
+}
+
+function markResult(isCorrect, card, feedbackText, silent) {
+  if (answered) return;
+  answered = true;
+  if (!silent) playSound(isCorrect ? "ok" : "bad");
+
+  if (isCorrect) {
+    good++;
+    streak++;
+    if (!state.mastered.includes(card.id)) {
+      state.mastered.push(card.id);
+      saveState();
+    }
+    allMistakeIds.delete(card.id);
+    $("quizCard").classList.add("good");
+    $("cStatus").textContent = "✓ Правильно!";
+    $("cStatus").className = "answer-status ok";
+    $("cAns").textContent = card.en;
+    $("cAns").className = "answer-en ok";
+  } else {
+    bad++;
+    streak = 0;
+    sessionMistakes.push(card);
+    allMistakeIds.add(card.id);
+    $("quizCard").classList.add("poor");
+    $("cStatus").textContent = feedbackText || "✗ Неверно";
+    $("cStatus").className = "answer-status bad";
+    $("cAns").textContent = card.en;
+    $("cAns").className = "answer-en bad";
+  }
+
+  $("cTr").textContent = card.tr;
+  if (card.note) {
+    $("cNote").textContent = "💡 " + card.note;
+    $("cNote").classList.add("show");
+  }
+
+  $("goodNum").textContent = good;
+  $("badNum").textContent = bad;
+  const totalAns = good + bad;
+  $("accNum").textContent = Math.round((good / totalAns) * 100) + "%";
+  $("progressBar").style.width = (((idx + 1) / deck.length) * 100) + "%";
+  updateCounts();
+
+  if (isCorrect && state.autoNext) {
+    autoNextTimer = setTimeout(() => {
+      idx++;
+      render();
+    }, 1150);
+  }
+}
+
+function checkVoice(alts) {
+  if (idx >= deck.length || answered) return;
+  const c = deck[idx];
+  setHeardText(alts[0], false);
+  const ok = alts.some(a => matches(a, c));
+  markResult(ok, c, "✗ Попробуй ещё или смотри ответ");
+}
+
+function checkTyped() {
+  if (idx >= deck.length) return;
+  if (answered) {
+    idx++;
+    render();
+    return;
+  }
+  const val = $("typeInput").value.trim();
+  if (!val) return;
+  const c = deck[idx];
+  const ok = matches(val, c);
+  markResult(ok, c, "✗ Правильный вариант:");
+}
+
+function revealAnswer() {
+  if (idx >= deck.length) return;
+  const c = deck[idx];
+  if (!answered) {
+    markResult(false, c, "Подсмотрено", true);
+  }
+}
+
+function showHint() {
+  if (idx >= deck.length || answered) return;
+  const c = deck[idx];
+  hintLevel++;
+  const masked = c.en.split(" ").map(word => {
+    const clean = word.replace(/[^a-zA-Zа-яА-Я]/g, "");
+    if (clean.length <= 2) return word;
+    const showN = Math.min(clean.length - 1, hintLevel);
+    return word.slice(0, showN) + "•".repeat(Math.max(1, word.length - showN));
+  }).join(" ");
+  $("hintLine").textContent = "Подсказка: " + masked + "  " + c.tr;
+}
+
+function finish() {
+  stopMic();
+  $("quizStage").style.display = "none";
+  $("flipScene").classList.remove("show");
+  $("voiceControls").style.display = "none";
+  $("typeControls").style.display = "none";
+  $("flipControls").style.display = "none";
+  $("doneScreen").classList.add("show");
+  $("progressBar").style.width = deck.length ? "100%" : "0%";
+
+  const total = good + bad;
+  const pct = total ? Math.round((good / total) * 100) : 0;
+  const circ = 339.292;
+  $("ringFg").style.strokeDashoffset = circ - (circ * pct) / 100;
+  $("ringPct").textContent = pct + "%";
+
+  if (deck.length === 0) {
+    $("doneTitle").textContent = "В этом фильтре пока пусто";
+    $("doneText").textContent = "Выберите другую тему, часть речи или добавьте карточки в избранное.";
+    $("restartErrBtn").style.display = "none";
+  } else {
+    $("doneTitle").textContent = pct >= 85 ? "Превосходно!" : pct >= 65 ? "Хороший результат!" : "Стоит повторить";
+    $("doneText").textContent = "Верно: " + good + " из " + total + " (" + pct + "%). Ошибок: " + sessionMistakes.length + ".";
+    $("restartErrBtn").style.display = sessionMistakes.length ? "inline-flex" : "none";
+    if (pct >= 70) {
+      playSound("done");
+      launchConfetti();
+    }
+  }
+}
+
+// Lightweight Confetti
+function launchConfetti() {
+  const canvas = $("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#7c9cff", "#a78bfa", "#3fe0a8", "#ffd166", "#ff6b7a"];
+  const pieces = Array.from({ length: 75 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 6 + Math.random() * 6,
+    h: 8 + Math.random() * 8,
+    vy: 2.8 + Math.random() * 3.5,
+    vx: (Math.random() - 0.5) * 2.4,
+    rot: Math.random() * Math.PI,
+    vr: (Math.random() - 0.5) * 0.14,
+    c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frame = 0;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 130) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(step);
+}
+
+// Favorite Toggle
+function toggleStar(cardId) {
+  const i = state.starred.indexOf(cardId);
+  if (i >= 0) state.starred.splice(i, 1);
+  else state.starred.push(cardId);
+  saveState();
+  syncFavButtons(cardId);
+  updateCounts();
+}
+
+// Event Wiring
+document.querySelectorAll(".mode-tab").forEach(btn => {
+  btn.onclick = () => {
+    stopMic();
+    document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mode = btn.dataset.mode;
+    render();
+  };
+});
+
+document.querySelectorAll("[data-u]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-u]").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    unitFilter = btn.dataset.u;
+    buildDeck(false);
+  };
+});
+
+document.querySelectorAll("[data-cat]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-cat]").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    catFilter = btn.dataset.cat;
+    buildDeck(false);
+  };
+});
+
+$("shuffleBtn").onclick = () => {
+  shuffleArray(deck);
+  idx = 0; good = 0; bad = 0; sessionMistakes = [];
+  render();
+};
+
+function syncAutoNextBtn() {
+  $("autoNextBtn").classList.toggle("toggle-on", state.autoNext);
+  $("autoNextBtn").textContent = "Автопереход: " + (state.autoNext ? "вкл" : "выкл");
+}
+syncAutoNextBtn();
+
+$("autoNextBtn").onclick = () => {
+  state.autoNext = !state.autoNext;
+  saveState();
+  syncAutoNextBtn();
+};
+
+function syncDirBtn() {
+  $("dirBtn").textContent = state.flipDir === "ru-en" ? "RU → EN" : "EN → RU";
+}
+syncDirBtn();
+
+$("dirBtn").onclick = () => {
+  state.flipDir = state.flipDir === "ru-en" ? "en-ru" : "ru-en";
+  saveState();
+  syncDirBtn();
+  render();
+};
+
+$("themeBtn").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+};
+
+$("soundBtn").onclick = () => {
+  state.sound = !state.sound;
+  saveState();
+  applySoundIcon();
+  if (state.sound) playSound("ok");
+};
+
+$("micBtn").onclick = async () => {
+  if (!rec) return;
+  if (wantListening) {
+    stopMic();
+    return;
+  }
+  if (!(await ensureMic())) return;
+  wantListening = true;
+  if (!isRecRunning) {
+    try { rec.start(); } catch (_) {}
+  }
+  $("micBtn").classList.add("listening");
+  $("micBtnText").textContent = "Слушаю — говорите";
+};
+
+$("showBtn").onclick = revealAnswer;
+$("showTypeBtn").onclick = revealAnswer;
+$("nextBtn").onclick = () => { idx++; render(); };
+$("nextTypeBtn").onclick = () => { idx++; render(); };
+$("checkTypeBtn").onclick = checkTyped;
+$("hintBtn").onclick = showHint;
+
+$("typeInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    checkTyped();
+  }
+});
+
+$("speakQuizBtn").onclick = () => { if (deck[idx]) speak(deck[idx].en); };
+$("speakFlipBtn").onclick = e => { e.stopPropagation(); if (deck[idx]) speak(deck[idx].en); };
+
+$("favQuizBtn").onclick = () => { if (deck[idx]) toggleStar(deck[idx].id); };
+$("favFlipBtn1").onclick = e => { e.stopPropagation(); if (deck[idx]) toggleStar(deck[idx].id); };
+$("favFlipBtn2").onclick = e => { e.stopPropagation(); if (deck[idx]) toggleStar(deck[idx].id); };
+
+$("flipInner").onclick = () => { $("flipInner").classList.toggle("flipped"); };
+$("flipTurnBtn").onclick = () => { $("flipInner").classList.toggle("flipped"); };
+
+$("flipKnowBtn").onclick = () => {
+  if (idx >= deck.length) return;
+  const c = deck[idx];
+  playSound("ok");
+  good++; streak++;
+  if (!state.mastered.includes(c.id)) {
+    state.mastered.push(c.id);
+    saveState();
+  }
+  allMistakeIds.delete(c.id);
+  idx++;
+  render();
+};
+
+$("flipAgainBtn").onclick = () => {
+  if (idx >= deck.length) return;
+  const c = deck[idx];
+  playSound("bad");
+  bad++; streak = 0;
+  sessionMistakes.push(c);
+  allMistakeIds.add(c.id);
+  idx++;
+  render();
+};
+
+$("restartErrBtn").onclick = () => {
+  if (!sessionMistakes.length) return;
+  deck = [...sessionMistakes];
+  idx = 0; good = 0; bad = 0; sessionMistakes = [];
+  render();
+};
+
+$("restartAllBtn").onclick = () => buildDeck(false);
+$("restartShuffleBtn").onclick = () => buildDeck(true);
+
+// Dictionary Modal
+let dictUnit = "all";
+
+function renderDict() {
+  const q = $("dictSearch").value.trim().toLowerCase();
+  const list = $("dictList");
+  list.textContent = "";
+
+  const filtered = CARDS.filter(c => {
+    if (dictUnit === "2" && c.u !== 2) return false;
+    if (dictUnit === "4" && c.u !== 4) return false;
+    if (dictUnit === "fav" && !state.starred.includes(c.id)) return false;
+    if (!q) return true;
+    return c.en.toLowerCase().includes(q)
+      || c.ru.toLowerCase().includes(q)
+      || (c.note && c.note.toLowerCase().includes(q));
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.style.cssText = "text-align:center;color:var(--muted);padding:24px";
+    empty.textContent = "Ничего не найдено";
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(c => {
+    const row = document.createElement("div");
+    row.className = "dict-item";
+
+    const info = document.createElement("div");
+    const top = document.createElement("div");
+    const enSpan = document.createElement("span");
+    enSpan.className = "dict-en";
+    enSpan.textContent = c.en;
+    const trSpan = document.createElement("span");
+    trSpan.className = "dict-tr";
+    trSpan.textContent = c.tr;
+    top.appendChild(enSpan);
+    top.appendChild(trSpan);
+
+    const ruDiv = document.createElement("div");
+    ruDiv.className = "dict-ru";
+    ruDiv.textContent = "Unit " + c.u + " · " + c.ru;
+
+    info.appendChild(top);
+    info.appendChild(ruDiv);
+
+    if (c.note) {
+      const noteDiv = document.createElement("div");
+      noteDiv.className = "dict-note";
+      noteDiv.textContent = "💡 " + c.note;
+      info.appendChild(noteDiv);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "dict-actions";
+
+    const spkBtn = document.createElement("button");
+    spkBtn.className = "tool-circle";
+    spkBtn.type = "button";
+    spkBtn.title = "Озвучить";
+    spkBtn.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    spkBtn.onclick = () => speak(c.en);
+
+    const starBtn = document.createElement("button");
+    starBtn.className = "tool-circle" + (state.starred.includes(c.id) ? " starred" : "");
+    starBtn.type = "button";
+    starBtn.title = "В избранное";
+    starBtn.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    starBtn.onclick = () => {
+      toggleStar(c.id);
+      starBtn.classList.toggle("starred", state.starred.includes(c.id));
+    };
+
+    actions.appendChild(spkBtn);
+    actions.appendChild(starBtn);
+    row.appendChild(info);
+    row.appendChild(actions);
+    list.appendChild(row);
+  });
+}
+
+$("openDictBtn").onclick = () => {
+  $("dictModal").classList.add("open");
+  renderDict();
+};
+$("closeDictBtn").onclick = () => $("dictModal").classList.remove("open");
+$("dictModal").onclick = e => {
+  if (e.target === $("dictModal")) $("dictModal").classList.remove("open");
+};
+
+document.querySelectorAll("[data-mtab]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-mtab]").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    const isDict = btn.dataset.mtab === "dict";
+    $("modalDictBody").style.display = isDict ? "flex" : "none";
+    $("modalNotesBody").style.display = isDict ? "none" : "flex";
+  };
+});
+
+document.querySelectorAll("[data-du]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-du]").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    dictUnit = btn.dataset.du;
+    renderDict();
+  };
+});
+
+$("dictSearch").oninput = renderDict;
+
+$("resetProgressBtn").onclick = () => {
+  state.mastered = [];
+  state.starred = [];
+  allMistakeIds.clear();
+  streak = 0;
+  saveState();
+  updateCounts();
+  renderDict();
+  render();
+};
+
+// Keyboard Shortcuts
+document.addEventListener("keydown", e => {
+  if ($("dictModal").classList.contains("open")) {
+    if (e.key === "Escape") $("dictModal").classList.remove("open");
+    return;
+  }
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (mode === "voice") $("micBtn").click();
+    else if (mode === "flip") $("flipInner").classList.toggle("flipped");
+  } else if (e.key === "ArrowRight") {
+    idx++;
+    render();
+  } else if (e.key.toLowerCase() === "s") {
+    if (deck[idx]) speak(deck[idx].en);
+  } else if (e.key.toLowerCase() === "f") {
+    if (deck[idx]) toggleStar(deck[idx].id);
+  }
+});
+
+buildDeck(false);
+</script>
+</body>
+</html>
